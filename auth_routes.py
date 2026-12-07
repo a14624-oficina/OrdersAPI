@@ -14,9 +14,7 @@ async def index():
     return {"message":"You have acessed the auth routes"}, 200
 
 @auth_router.post("/register")
-async def register(u:userSchema,email: str, password:str, session = Depends(get_session)):
-
-
+async def register(u:userSchema, session = Depends(get_session)):
 
     #Saber se utilizar já  está registar 
     user = session.query(User).filter(User.email==u.email).first()
@@ -24,8 +22,8 @@ async def register(u:userSchema,email: str, password:str, session = Depends(get_
     if user:
         raise HTTPException(status_code=400,detail="An user with this email already exists")
     else:
-        password_crypt = CRYPT_CONTEXT.hash(password)
-        new_user = User(u.name,u.email,u.password_crypt,u.active if u.active is not None else True,u.admin if u.admin is not None else False )
+        password_crypt = CRYPT_CONTEXT.hash(u.password)
+        new_user = User(u.name,u.email,password_crypt,u.active if u.active is not None else True,u.admin if u.admin is not None else False )
         session.add(new_user)
         session.commit()
         return{"message": "User registered with sucess"},200
