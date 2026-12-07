@@ -1,5 +1,13 @@
 from fastapi import FastAPI
+from passlib.context import CryptContext
+from dotenv import load_dotenv
+import os 
 
+#Carregue as variaveis do ambiente do Python 
+load_dotenv
+SECRET_KEY = os.getenv("SECRET_KEY")
+#Indicar que esta chave secreta que vai ser utilizada para encriptar a password
+CRYPT_CONTEXT = CryptContext(schemes=["bcrypt"],deprecated="auto") 
 app = FastAPI()
 
 from order_routes import order_router
